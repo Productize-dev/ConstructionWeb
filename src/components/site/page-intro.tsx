@@ -15,7 +15,8 @@ export function PageIntro({
     <section className="border-b border-line bg-paper">
       <div className="container py-16 md:py-24">
         <Reveal>
-          <p className="text-[11px] font-semibold tracking-[0.18em] text-pink uppercase">
+          <p className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.18em] text-pink uppercase">
+            <span className="h-3.5 w-0.5 shrink-0 bg-pink" aria-hidden />
             {eyebrow}
           </p>
           <h1 className="mt-4 max-w-3xl text-[clamp(2.1rem,4vw,3.3rem)] leading-[1.08] font-semibold text-navy">

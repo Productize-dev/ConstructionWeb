@@ -1,17 +1,20 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* J&L Construction brand palette — Brand Manual 2026
+   Black #222321 · Red #AF2A34 · White #FFFFFF · Mist #ECECEA */
+
 @theme inline {
   --color-paper: #ffffff;
-  --color-offwhite: #f3f4f6;
-  --color-ink: #1b2430;
-  --color-ink-soft: #5a6472;
-  --color-navy: #0f2a4a;
-  --color-navy-deep: #0a1f38;
-  --color-pink: #ff2d87;
-  --color-pink-deep: #c4166a;
-  --color-pink-tint: #fdeaf3;
-  --color-line: #e4e6ea;
+  --color-offwhite: #ececea;
+  --color-ink: #222321;
+  --color-ink-soft: #6a6b69;
+  --color-navy: #222321;
+  --color-navy-deep: #181917;
+  --color-pink: #af2a34;
+  --color-pink-deep: #8c222a;
+  --color-pink-tint: #f6e9ea;
+  --color-line: #d9d9d6;
   --animate-fade-up: fade-up 0.8s ease-out forwards;
 }
 
@@ -56,7 +59,7 @@
   }
 
   ::selection {
-    background-color: #ff2d87;
+    background-color: #af2a34;
     color: #ffffff;
   }
 }

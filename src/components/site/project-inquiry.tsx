@@ -19,7 +19,7 @@ const commercialKinds = [
 ] as const;
 
 const fieldClass =
-  "mt-2 w-full rounded-md border border-line bg-paper px-3 py-2.5 text-sm text-ink outline-none transition-colors placeholder:text-ink-soft/50 focus:border-navy";
+  "mt-2 w-full rounded-sm border border-line bg-paper px-3 py-2.5 text-sm text-ink outline-none transition-colors placeholder:text-ink-soft/50 focus:border-pink";
 
 export function ProjectInquiry({ initialTrack = "residential" }: { initialTrack?: Track }) {
   const [track, setTrack] = useState<Track>(initialTrack);
@@ -80,7 +80,7 @@ export function ProjectInquiry({ initialTrack = "residential" }: { initialTrack?
             Tell us about the project
           </h2>
         </div>
-        <div className="grid grid-cols-2 rounded-md border border-line p-1">
+        <div className="grid grid-cols-2 rounded-sm border border-line p-1">
           {(
             [
               ["residential", "Residential"],
@@ -92,9 +92,9 @@ export function ProjectInquiry({ initialTrack = "residential" }: { initialTrack?
               type="button"
               onClick={() => setTrack(value)}
               className={cn(
-                "rounded px-3 py-2 text-[12px] font-medium transition-colors",
+                "rounded-sm px-3 py-2 text-[12px] font-medium transition-colors",
                 track === value
-                  ? "bg-navy text-paper"
+                  ? "bg-pink text-paper"
                   : "text-ink-soft hover:text-navy"
               )}
             >
@@ -214,7 +214,7 @@ export function ProjectInquiry({ initialTrack = "residential" }: { initialTrack?
         </p>
         <button
           type="submit"
-          className="inline-flex items-center justify-center rounded-md bg-pink px-6 py-3 text-[13px] font-medium text-paper transition-colors hover:bg-pink-deep"
+          className="inline-flex items-center justify-center rounded-sm bg-pink px-6 py-3 text-[13px] font-medium tracking-wide text-paper transition-colors hover:bg-pink-deep"
         >
           Send questionnaire
         </button>

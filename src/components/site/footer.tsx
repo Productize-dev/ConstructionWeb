@@ -93,11 +93,20 @@ export function Footer() {
       </div>
 
       <div className="border-t border-paper/10">
-        <div className="container flex flex-col justify-between gap-2 py-5 text-[11px] text-paper/45 sm:flex-row">
-          <span>Copyright 2026 J&amp;L Construction</span>
-          <span>
-            Unlimited General Contractor License &middot; North Carolina
-          </span>
+        <div className="container flex flex-col items-center gap-4 py-6">
+          <p className="flex w-full max-w-md items-center gap-3 text-[10px] font-medium tracking-[0.2em] text-paper/45 uppercase">
+            <span className="h-px flex-1 bg-paper/15" />
+            <span className="h-px w-6 bg-pink" />
+            Piedmont Triad, North Carolina
+            <span className="h-px w-6 bg-pink" />
+            <span className="h-px flex-1 bg-paper/15" />
+          </p>
+          <div className="flex w-full flex-col justify-between gap-2 text-[11px] text-paper/45 sm:flex-row">
+            <span>Copyright 2026 J&amp;L Construction</span>
+            <span>
+              Unlimited General Contractor License &middot; North Carolina
+            </span>
+          </div>
         </div>
       </div>
     </footer>
