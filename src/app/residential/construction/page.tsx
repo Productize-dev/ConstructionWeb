@@ -4,13 +4,14 @@ import type { Metadata } from "next";
 import { Nav } from "@/components/site/nav";
 import { Footer } from "@/components/site/footer";
 import { Reveal } from "@/components/site/reveal";
+import { Button } from "@/components/ui/button";
 import { PageCta, PageIntro } from "@/components/site/page-intro";
 import { projects } from "@/lib/projects";
 
 export const metadata: Metadata = {
-  title: "Custom Homes | J&L Construction",
+  title: "Homes | J&L Construction",
   description:
-    "J&L Construction builds custom and single-family homes across Winston-Salem, Clemmons, and the North Carolina Piedmont Triad.",
+    "J&L Construction builds spec and custom homes from about $100k to $1 million+ across Winston-Salem, Clemmons, and the North Carolina Piedmont Triad.",
 };
 
 const included = [
@@ -19,36 +20,36 @@ const included = [
     body: "Selections, structure, and the budget are settled before framing starts. Changes still happen. They happen as decisions, not as surprises on the invoice.",
   },
   {
+    title: "Architecture through financing",
+    body: "We coordinate engineers, architects, and trades — and work with financial institutions on construction loans and mortgages — so you are not left assembling the team alone.",
+  },
+  {
     title: "A schedule you can see",
     body: "You know what is happening this month. Inspections, trades, and finish work are sequenced so the house is not sitting half-done between subcontractors.",
   },
   {
     title: "Finish that matches the approval",
-    body: "The home you walk at the end is the one you approved: contemporary or traditional, on the budget that was agreed.",
-  },
-  {
-    title: "A real walkthrough",
-    body: "We close with a punch list and a walkthrough, not a set of keys and a voicemail. Warranty items have a person to call.",
+    body: "The home you walk at the end is the one you approved: contemporary or traditional, on the budget that was agreed — from about $100k to $1 million and above.",
   },
 ];
 
-const homes = projects.filter((project) => project.category === "Residential").slice(0, 4);
+const homes = projects.filter((project) => project.category === "Residential").slice(0, 8);
 
 export default function ResidentialConstructionPage() {
   return (
     <main>
       <Nav />
       <PageIntro
-        eyebrow="Residential · Custom homes"
-        title="Single-family homes, built to the plan and the budget."
-        lede="J&L builds custom and production homes across Winston-Salem, Clemmons, and the rest of the Piedmont Triad. More than 100 homes are already standing. The standard is the same on the next one: scope first, then construction."
+        eyebrow="Homes"
+        title="Spec and custom homes, built to the plan and the budget."
+        lede="J&L is a leading custom home builder in the Piedmont Triad. More than 100 spec and custom homes are already standing — from about $100k to $1 million and above — with a large portfolio of layouts and a team of engineers, architects, and trades."
       />
 
       <section className="grid grid-cols-1 lg:grid-cols-2">
         <div className="relative min-h-[420px]">
           <Image
             src="/images/maple/01.jpg"
-            alt="1348 Maple, a luxury home by J&L Construction"
+            alt="1348 Maple Chase Lane at Brookberry Farm, a luxury home by J&L Construction"
             fill
             priority
             sizes="(min-width: 1024px) 50vw, 100vw"
@@ -58,28 +59,31 @@ export default function ResidentialConstructionPage() {
         <div className="flex items-center bg-offwhite px-6 py-16 sm:px-12 lg:px-16">
           <Reveal>
             <p className="text-[11px] font-semibold tracking-[0.18em] text-pink uppercase">
-              What you are hiring
+              Featured · Brookberry Farm
             </p>
             <h2 className="mt-3 text-3xl font-semibold text-navy">
-              A general contractor who stays on the job.
+              1348 Maple Chase Lane
             </h2>
             <p className="mt-4 max-w-md text-[15px] leading-relaxed text-ink-soft">
-              We are not a plan service that hands you to someone else at
-              groundbreaking. From the first meeting through move-in, one
-              company is accountable for the schedule, the trades, and the
-              cost.
+              A finished home from the Luxury Homes Division at Brookberry
+              Farm: brick and board-and-batten, open kitchen and living, a
+              screened porch, and field views from the bedrooms.
             </p>
             <p className="mt-4 max-w-md text-[15px] leading-relaxed text-ink-soft">
-              If the project is a community rather than one house, that work
-              lives under{" "}
+              Building a community instead of one house? That work lives under{" "}
               <Link
                 href="/residential/development"
                 className="font-medium text-navy hover:text-pink"
               >
-                residential development
+                Communities
               </Link>
               .
             </p>
+            <div className="mt-6">
+              <Button asChild variant="primary">
+                <Link href="/portfolio/1348-maple">View the residence</Link>
+              </Button>
+            </div>
           </Reveal>
         </div>
       </section>
@@ -105,12 +109,19 @@ export default function ResidentialConstructionPage() {
       <section className="border-t border-line bg-offwhite py-16 md:py-20">
         <div className="container">
           <div className="mb-8 flex items-end justify-between gap-6">
-            <h2 className="text-2xl font-semibold text-navy">Recent homes</h2>
+            <div>
+              <p className="text-[11px] font-semibold tracking-[0.18em] text-pink uppercase">
+                Selected homes
+              </p>
+              <h2 className="mt-2 text-2xl font-semibold text-navy">
+                Recent homes across the Triad
+              </h2>
+            </div>
             <Link
               href="/portfolio"
               className="text-sm font-medium text-navy hover:text-pink"
             >
-              Full portfolio
+              All projects
             </Link>
           </div>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">

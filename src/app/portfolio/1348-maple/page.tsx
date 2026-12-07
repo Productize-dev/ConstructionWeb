@@ -11,12 +11,12 @@ import { maplePhotos, mapleStagingPhotos, mapleVideos } from "@/lib/maple";
 export const metadata: Metadata = {
   title: "1348 Maple Chase Lane | J&L Construction",
   description:
-    "1348 Maple Chase Lane in Brookberry, a luxury home by J&L Construction. Finished photography, virtual staging, and construction video.",
+    "1348 Maple Chase Lane in Brookberry Farm, a luxury home by J&L Construction. Finished photography, virtual staging, and construction video.",
 };
 
 const facts = [
   { label: "Address", value: "1348 Maple Chase Lane" },
-  { label: "Community", value: "Brookberry" },
+  { label: "Community", value: "Brookberry Farm" },
   { label: "Division", value: "Luxury homes" },
   { label: "Garage", value: "Two-car" },
 ];
@@ -37,7 +37,7 @@ export default function MaplePage() {
         <div className="container grid grid-cols-1 gap-8 py-10 lg:grid-cols-12 lg:items-end lg:py-14">
           <div className="lg:col-span-7">
             <p className="text-[11px] font-semibold tracking-[0.18em] text-pink uppercase">
-              Portfolio · Luxury Homes Division
+              Homes · Luxury Homes Division · Brookberry Farm
             </p>
             <h1 className="mt-3 text-[clamp(2.4rem,5vw,4rem)] leading-[1.05] font-semibold text-navy">
               1348 Maple Chase Lane

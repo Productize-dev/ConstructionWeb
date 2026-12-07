@@ -4,12 +4,14 @@ import type { Metadata } from "next";
 import { Nav } from "@/components/site/nav";
 import { Footer } from "@/components/site/footer";
 import { Reveal } from "@/components/site/reveal";
+import { Button } from "@/components/ui/button";
 import { PageCta, PageIntro } from "@/components/site/page-intro";
+import { communities } from "@/lib/projects";
 
 export const metadata: Metadata = {
-  title: "Residential Development | J&L Construction",
+  title: "Communities | J&L Construction",
   description:
-    "J&L Construction plans and builds residential communities across the North Carolina Piedmont Triad, including Hidden Woods Village.",
+    "J&L Construction plans and builds residential communities across the North Carolina Piedmont Triad, including Hidden Woods Village and Brookberry Farm.",
 };
 
 const work = [
@@ -23,7 +25,7 @@ const work = [
   },
   {
     title: "Construction through closeout",
-    body: "The same crew standards used on a single custom home apply here: schedule, inspections, and a walkthrough before a buyer moves in.",
+    body: "The same crew standards used on a single custom home apply here: schedule, inspections, and a walkthrough before a buyer moves in. Spec homes and custom builds in a J&L community are both supported.",
   },
 ];
 
@@ -55,9 +57,9 @@ export default function ResidentialDevelopmentPage() {
     <main>
       <Nav />
       <PageIntro
-        eyebrow="Residential · Development"
+        eyebrow="Communities"
         title="Communities built as one project, not a stack of houses."
-        lede="J&L plans and builds residential communities across the Piedmont Triad. Hidden Woods Village is the reference: infrastructure, lots, and homes delivered with the same communication we use on a single custom build."
+        lede="J&L plans and builds residential communities across the Piedmont Triad. Hidden Woods Village is the reference: infrastructure, lots, and homes delivered with the same communication we use on a single custom build. Spec homes, custom homes in a J&L development, and work with other builders on our sites are all on the table."
       />
 
       <section className="bg-paper">
@@ -75,10 +77,10 @@ export default function ResidentialDevelopmentPage() {
           </Reveal>
           <Reveal delay={80}>
             <p className="text-[11px] font-semibold tracking-[0.18em] text-pink uppercase">
-              Hidden Woods Village
+              Featured community
             </p>
             <h2 className="mt-3 text-3xl font-semibold text-navy">
-              A Triad community, managed from the ground up.
+              Hidden Woods Village
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">
               Development work fails when the site and the houses are treated
@@ -86,23 +88,84 @@ export default function ResidentialDevelopmentPage() {
               grading, utilities, and the homes stay on one schedule.
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">
-              That is the work behind communities like Hidden Woods: three- and
-              four-bedroom homes, a defined start, and a builder who is on the
-              site instead of coordinating from a distance.
+              Four finished homes on Timber Hill Court — 211, 223, 224, and
+              229 — with construction videos and photography of each house.
             </p>
-            <p className="mt-5">
-              <Link
-                href="/portfolio/hidden-woods"
-                className="text-sm font-semibold text-navy hover:text-pink"
-              >
-                See 211, 223, 224, and 229 Timber Hill Court
-              </Link>
-            </p>
+            <div className="mt-6">
+              <Button asChild variant="primary">
+                <Link href="/portfolio/hidden-woods">View the community</Link>
+              </Button>
+            </div>
           </Reveal>
         </div>
       </section>
 
       <section className="border-y border-line bg-offwhite">
+        <div className="container py-16 md:py-20">
+          <Reveal>
+            <p className="text-[11px] font-semibold tracking-[0.18em] text-pink uppercase">
+              Communities
+            </p>
+            <h2 className="mt-3 max-w-xl text-3xl font-semibold text-navy">
+              Named communities across the Triad
+            </h2>
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink-soft">
+              Full community names and the work tied to each one. Start with
+              Hidden Woods Village, or browse all projects.
+            </p>
+          </Reveal>
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {communities.map((community, index) => (
+              <Reveal key={community.name} delay={index * 60}>
+                <Link
+                  href={community.href}
+                  className="group grid grid-cols-1 overflow-hidden border border-line bg-paper transition-colors hover:border-navy sm:grid-cols-5"
+                >
+                  <div className="relative aspect-[4/3] sm:col-span-2 sm:aspect-auto sm:min-h-[160px]">
+                    <Image
+                      src={community.src}
+                      alt={`${community.name}, ${community.place}`}
+                      fill
+                      sizes="(min-width: 640px) 20vw, 100vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="flex flex-col justify-center p-5 sm:col-span-3 sm:p-6">
+                    <h3 className="text-lg font-semibold text-navy">
+                      {community.name}
+                    </h3>
+                    <p className="mt-1 text-[12px] tracking-wide text-ink-soft uppercase">
+                      {community.place}
+                    </p>
+                    <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+                      {community.note}
+                    </p>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+          <p className="mt-8 text-sm text-ink-soft">
+            Looking for a single home outside a community?{" "}
+            <Link
+              href="/residential/construction"
+              className="font-medium text-navy hover:text-pink"
+            >
+              See Homes
+            </Link>{" "}
+            or{" "}
+            <Link
+              href="/portfolio"
+              className="font-medium text-navy hover:text-pink"
+            >
+              all projects
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
+      <section className="bg-paper">
         <div className="container grid grid-cols-1 gap-10 py-16 md:grid-cols-3 md:py-20">
           {work.map((item, index) => (
             <Reveal key={item.title} delay={index * 70}>
@@ -120,7 +183,7 @@ export default function ResidentialDevelopmentPage() {
         </div>
       </section>
 
-      <section className="bg-paper">
+      <section className="border-t border-line bg-paper">
         <div className="container py-16 md:py-24">
           <Reveal>
             <h2 className="max-w-xl text-3xl font-semibold text-navy">
@@ -141,41 +204,6 @@ export default function ResidentialDevelopmentPage() {
                 </p>
               </div>
             ))}
-          </div>
-          <p className="mt-8 text-sm text-ink-soft">
-            Building one house instead?{" "}
-            <Link
-              href="/residential/construction"
-              className="font-medium text-navy hover:text-pink"
-            >
-              See custom home construction.
-            </Link>
-          </p>
-        </div>
-      </section>
-
-      <section>
-        <div className="grid grid-cols-1 md:grid-cols-2">
-          <div className="relative min-h-[320px]">
-            <Image
-              src="/images/residential-1.jpg"
-              alt="New construction home in a J&L residential community"
-              fill
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="flex items-center bg-navy-deep px-8 py-16 text-paper md:px-14">
-            <div className="max-w-md">
-              <h2 className="text-3xl font-semibold">
-                The house and the neighborhood are the same job.
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-paper/70">
-                Buyers notice when the street, the drainage, and the house
-                were built by people who were not talking to each other. We
-                keep that conversation inside one company.
-              </p>
-            </div>
           </div>
         </div>
       </section>

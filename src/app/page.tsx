@@ -12,36 +12,46 @@ import { maplePhotos, mapleVideoId } from "@/lib/maple";
 
 const services = [
   {
-    id: "residential",
+    id: "homes",
     number: "01",
-    eyebrow: "Residential development",
+    eyebrow: "Homes",
+    title: "Custom homes, built with discipline",
+    copy: "Spec and custom homes from about $100k to $1 million and above. Whether contemporary or traditional, we stay accountable to budget and schedule — from plans through finish work — so the house you move into matches the one you approved.",
+    img: "/images/maple/11.jpg",
+    alt: "Open living room and kitchen at 1348 Maple, built by J&L Construction",
+    imageFirst: false,
+    href: "/residential/construction",
+    cta: "See homes",
+    exampleHref: "/portfolio/1348-maple",
+    exampleLabel: "1348 Maple Chase Lane",
+  },
+  {
+    id: "communities",
+    number: "02",
+    eyebrow: "Communities",
     title: "Communities planned with intent",
     copy: "From infrastructure through final walkthrough, we build neighborhoods like Hidden Woods Village with the same standards we bring to a single custom home — clear timelines, solid craftsmanship, and direct communication.",
     img: "/images/residential-1.jpg",
     alt: "New construction home in a J&L Construction residential community",
-    imageFirst: false,
-    href: "/residential/development",
-  },
-  {
-    number: "02",
-    eyebrow: "Residential construction",
-    title: "Custom homes, built with discipline",
-    copy: "Whether the project is contemporary or traditional, we stay accountable to budget and schedule — from first plans through finish work — so the house you move into matches the one you approved.",
-    img: "/images/maple/11.jpg",
-    alt: "Open living room and kitchen at 1348 Maple, built by J&L Construction",
     imageFirst: true,
-    href: "/residential/construction",
+    href: "/residential/development",
+    cta: "See communities",
+    exampleHref: "/portfolio/hidden-woods",
+    exampleLabel: "Hidden Woods Village",
   },
   {
     id: "commercial",
     number: "03",
-    eyebrow: "Commercial construction",
+    eyebrow: "Commercial",
     title: "Commercial work, tightly managed",
     copy: "Medical offices, retail, and other commercial builds — executed with quality control and schedule discipline, backed by an unlimited North Carolina general contractor license.",
     img: "/images/commercial-dental.jpg",
     alt: "Commercial dental office built by J&L Construction",
     imageFirst: false,
     href: "/commercial",
+    cta: "See commercial work",
+    exampleHref: "/portfolio",
+    exampleLabel: "All projects",
   },
 ];
 
@@ -132,9 +142,12 @@ export default function HomePage() {
               <p className="mt-5 text-[15px] leading-relaxed text-ink-soft">
                 {s.copy}
               </p>
-              <div className="mt-8">
+              <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild variant="primary">
-                  <Link href={s.href}>Learn more</Link>
+                  <Link href={s.href}>{s.cta}</Link>
+                </Button>
+                <Button asChild variant="outline">
+                  <Link href={s.exampleHref}>{s.exampleLabel}</Link>
                 </Button>
               </div>
             </Reveal>
@@ -146,20 +159,20 @@ export default function HomePage() {
         <div className="container grid grid-cols-1 gap-8 py-12 lg:grid-cols-12 lg:gap-10 lg:py-16">
           <Reveal className="lg:col-span-5">
             <p className="text-[11px] font-semibold tracking-[0.18em] text-pink uppercase">
-              Luxury Homes Division
+              Homes · Luxury Homes Division
             </p>
             <h2 className="mt-3 text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.1] font-semibold text-navy">
               1348 Maple Chase Lane
             </h2>
             <p className="mt-4 max-w-md text-[15px] leading-relaxed text-ink-soft">
-              A finished custom home from the Luxury Homes Division: brick and
-              board-and-batten outside, open kitchen and living, a screened
-              porch, and field views from the bedrooms.
+              A finished custom home from the Luxury Homes Division at
+              Brookberry Farm: brick and board-and-batten outside, open kitchen
+              and living, a screened porch, and field views from the bedrooms.
             </p>
             <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden border border-line bg-line sm:grid-cols-3">
               {[
                 ["Division", "Luxury homes"],
-                ["Community", "Brookberry"],
+                ["Community", "Brookberry Farm"],
                 ["Garage", "Two-car"],
               ].map(([label, value]) => (
                 <div key={label} className="bg-paper px-4 py-3">
@@ -213,7 +226,7 @@ export default function HomePage() {
         <div className="container grid grid-cols-1 gap-8 py-12 lg:grid-cols-12 lg:gap-10 lg:py-16">
           <Reveal className="lg:col-span-5">
             <p className="text-[11px] font-semibold tracking-[0.18em] text-pink uppercase">
-              Residential development
+              Communities
             </p>
             <h2 className="mt-3 text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.1] font-semibold text-navy">
               Hidden Woods Village

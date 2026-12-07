@@ -16,51 +16,46 @@ const menu: {
   items?: Item[];
 }[] = [
   {
-    label: "Residential",
+    label: "Homes",
+    href: "/residential/construction",
+    items: [
+      {
+        label: "Custom homes",
+        href: "/residential/construction",
+        note: "Spec and custom single-family construction",
+      },
+      {
+        label: "1348 Maple Chase Lane",
+        href: "/portfolio/1348-maple",
+        note: "Brookberry Farm · Luxury homes",
+      },
+    ],
+  },
+  {
+    label: "Communities",
     href: "/residential/development",
     items: [
       {
-        label: "Development",
+        label: "Residential development",
         href: "/residential/development",
         note: "Communities, lots, and infrastructure",
       },
       {
-        label: "Custom homes",
-        href: "/residential/construction",
-        note: "Single-family construction",
+        label: "Hidden Woods Village",
+        href: "/portfolio/hidden-woods",
+        note: "211, 223, 224, 229 Timber Hill Court",
       },
     ],
   },
   {
     label: "Commercial",
     href: "/commercial",
-    items: [
-      {
-        label: "Commercial construction",
-        href: "/commercial",
-        note: "Medical, retail, and office",
-      },
-      {
-        label: "Start a commercial project",
-        href: "/get-started#commercial",
-        note: "Questionnaire",
-      },
-    ],
-  },
-  {
-    label: "Portfolio",
-    href: "/portfolio",
-    items: [
-      { label: "All projects", href: "/portfolio", note: "Residential, development, commercial" },
-      { label: "1348 Maple Chase Lane", href: "/portfolio/1348-maple", note: "Brookberry" },
-      { label: "Hidden Woods Village", href: "/portfolio/hidden-woods", note: "211, 223, 224, 229 Timber Hill Court" },
-    ],
   },
   {
     label: "About",
     href: "/about",
     items: [
-      { label: "The company", href: "/about", note: "Winston-Salem since 2014" },
+      { label: "Our story", href: "/about", note: "Winston-Salem since 2014" },
       { label: "Contact", href: "/contact", note: "Phone, visit, and email" },
     ],
   },

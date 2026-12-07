@@ -10,7 +10,7 @@ const SLIDES = [
   {
     src: "/images/maple/01.jpg",
     label: "1348 Maple Chase Lane",
-    place: "Brookberry",
+    place: "Brookberry Farm",
     href: "/portfolio/1348-maple",
   },
   {
@@ -29,12 +29,12 @@ const SLIDES = [
     src: "/images/hero-house.jpg",
     label: "Custom home",
     place: "Winston-Salem, NC",
-    href: "/portfolio",
+    href: "/residential/construction",
   },
   {
     src: "/images/portfolio-2.jpg",
-    label: "4614",
-    place: "Winston-Salem, NC",
+    label: "4614 Postbridge Lane",
+    place: "Grandover Resort",
     href: "/portfolio",
   },
 ] as const;
@@ -85,8 +85,8 @@ export function Hero() {
             Built right, from the ground up.
           </h1>
           <p className="mt-5 max-w-md text-[15px] leading-relaxed text-ink-soft">
-            Residential communities, custom homes, and commercial spaces across
-            the Piedmont Triad — delivered on time and on budget since 2014.
+            Homes, communities, and commercial spaces across the Piedmont Triad
+            — delivered on time and on budget since 2014.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild variant="primary">

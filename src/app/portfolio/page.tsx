@@ -21,14 +21,15 @@ export default function PortfolioPage() {
         <div className="container py-16 md:py-24">
           <Reveal>
             <p className="text-[11px] font-semibold tracking-[0.18em] text-pink uppercase">
-              Portfolio
+              All projects
             </p>
             <h1 className="mt-4 max-w-2xl text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.1] font-semibold text-navy">
               Selected projects across the Piedmont Triad.
             </h1>
             <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-ink-soft">
-              Custom homes, residential communities, and commercial builds —
-              delivered with the same schedule discipline since 2014.
+              Homes, communities, and commercial builds — delivered with the
+              same schedule discipline since 2014. Prefer a clearer path? Start
+              from Homes or Communities in the menu.
             </p>
           </Reveal>
         </div>

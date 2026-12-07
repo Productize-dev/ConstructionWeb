@@ -2,12 +2,12 @@ import Link from "next/link";
 import { Logo } from "@/components/site/logo";
 
 const work = [
-  { label: "Development", href: "/residential/development" },
-  { label: "Custom homes", href: "/residential/construction" },
+  { label: "Homes", href: "/residential/construction" },
+  { label: "Communities", href: "/residential/development" },
   { label: "Commercial", href: "/commercial" },
-  { label: "Portfolio", href: "/portfolio" },
-  { label: "1348 Maple Chase", href: "/portfolio/1348-maple" },
-  { label: "Hidden Woods", href: "/portfolio/hidden-woods" },
+  { label: "All projects", href: "/portfolio" },
+  { label: "1348 Maple Chase Lane", href: "/portfolio/1348-maple" },
+  { label: "Hidden Woods Village", href: "/portfolio/hidden-woods" },
 ];
 
 const company = [
@@ -15,6 +15,9 @@ const company = [
   { label: "Get started", href: "/get-started" },
   { label: "Contact", href: "/contact" },
 ];
+
+const GOOGLE_REVIEWS =
+  "https://www.google.com/search?q=J%26L+Construction+Winston-Salem+NC+reviews";
 
 export function Footer() {
   return (
@@ -27,6 +30,14 @@ export function Footer() {
           <p className="mt-4 max-w-[28ch] text-sm leading-relaxed text-paper/60">
             Serving the Piedmont Triad since 2014.
           </p>
+          <a
+            href={GOOGLE_REVIEWS}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-block text-sm font-medium text-paper transition-colors hover:text-pink"
+          >
+            Review us on Google
+          </a>
         </div>
 
         <div className="space-y-2 text-sm text-paper/80">

@@ -21,7 +21,7 @@ export default function ContactPage() {
       />
 
       <section className="border-b border-line bg-offwhite">
-        <div className="container grid grid-cols-1 gap-10 py-14 md:grid-cols-3">
+        <div className="container grid grid-cols-1 gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <p className="text-[11px] font-semibold tracking-[0.16em] text-pink uppercase">
               Visit
@@ -49,7 +49,7 @@ export default function ContactPage() {
               (336) 479-1600
             </a>
             <p className="mt-2 text-sm text-ink-soft">
-              Residential and commercial inquiries go to the same office.
+              Homes, communities, and commercial inquiries go to the same office.
             </p>
           </div>
           <div>
@@ -57,13 +57,29 @@ export default function ContactPage() {
               Email
             </p>
             <a
-              href="mailto:info@jandlinc.com"
+              href="mailto:sales@jandlnc.com"
               className="mt-3 block text-navy hover:text-pink"
             >
-              info@jandlinc.com
+              sales@jandlnc.com
             </a>
             <p className="mt-2 text-sm text-ink-soft">
               The form below opens that address with your answers filled in.
+            </p>
+          </div>
+          <div>
+            <p className="text-[11px] font-semibold tracking-[0.16em] text-pink uppercase">
+              Reviews
+            </p>
+            <a
+              href="https://www.google.com/search?q=J%26L+Construction+Winston-Salem+NC+reviews"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-block text-sm font-medium text-navy hover:text-pink"
+            >
+              Review us on Google
+            </a>
+            <p className="mt-2 text-sm text-ink-soft">
+              Share your experience with the office and the crew.
             </p>
           </div>
         </div>

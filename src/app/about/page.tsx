@@ -8,7 +8,7 @@ import { PageCta, PageIntro } from "@/components/site/page-intro";
 export const metadata: Metadata = {
   title: "About | J&L Construction",
   description:
-    "J&L Construction is a licensed general contractor in Winston-Salem, North Carolina, building residential communities, custom homes, and commercial spaces since 2014.",
+    "J&L Construction is a licensed general contractor in Winston-Salem, North Carolina, founded in 2014 by Jose Londono and Domingo Isasi.",
 };
 
 const facts = [
@@ -16,8 +16,23 @@ const facts = [
   { label: "Based in", value: "Winston-Salem" },
   { label: "License", value: "Unlimited GC, North Carolina" },
   { label: "Combined experience", value: "50+ years" },
-  { label: "Custom homes", value: "100+" },
-  { label: "Work", value: "Residential and commercial" },
+  { label: "Homes delivered", value: "100+" },
+  { label: "Work", value: "Homes, communities, commercial" },
+];
+
+const values = [
+  {
+    title: "Merit",
+    body: "The work has to stand on its own — quality craftsmanship, not marketing copy.",
+  },
+  {
+    title: "Experience",
+    body: "More than 50 years of combined construction experience behind every schedule and punch list.",
+  },
+  {
+    title: "Communication",
+    body: "Clear updates on timeline and budget. You always know who to call.",
+  },
 ];
 
 export default function AboutPage() {
@@ -26,8 +41,8 @@ export default function AboutPage() {
       <Nav />
       <PageIntro
         eyebrow="About"
-        title="A Winston-Salem general contractor for homes and commercial buildings."
-        lede="J&L Construction has been building in the Piedmont Triad since 2014. The company holds an unlimited North Carolina general contractor license, which is why the same office can run a residential community and a commercial interior."
+        title="Small town service, big city jobs."
+        lede="J&L Construction has been building in the Piedmont Triad since 2014. Locally owned and operated, the company holds an unlimited North Carolina general contractor license — which is why the same office can run a residential community and a commercial interior."
       />
 
       <section className="bg-navy-deep text-paper">
@@ -46,8 +61,11 @@ export default function AboutPage() {
       <section className="bg-paper">
         <div className="container grid grid-cols-1 gap-12 py-16 md:grid-cols-12 md:py-24">
           <Reveal className="md:col-span-5">
-            <h2 className="text-3xl font-semibold text-navy">
-              What we are responsible for.
+            <p className="text-[11px] font-semibold tracking-[0.18em] text-pink uppercase">
+              Our story
+            </p>
+            <h2 className="mt-3 text-3xl font-semibold text-navy">
+              Built on merit, experience, and communication.
             </h2>
           </Reveal>
           <div className="space-y-5 text-[15px] leading-relaxed text-ink-soft md:col-span-7">
@@ -58,32 +76,97 @@ export default function AboutPage() {
               when something is late or unclear.
             </p>
             <p>
-              Residential work covers custom homes and communities such as
-              Hidden Woods Village. Commercial work covers medical, retail,
-              and other occupancies that need a building ready for a business,
-              not just a finished shell.
+              We guide projects from architecture through financing —
+              coordinating engineers, architects, banks, and trades — so
+              residential and commercial clients are not assembling the team
+              alone.
             </p>
             <p>
-              The combined field experience behind the company is more than 50
-              years. The company itself has been operating since 2014, from
-              3067 Waughtown Street in Winston-Salem.
+              Homes and communities such as Hidden Woods Village and Brookberry
+              Farm sit alongside commercial medical, retail, and office work.
+              The company has operated since 2014 from 3067 Waughtown Street in
+              Winston-Salem.
             </p>
           </div>
         </div>
       </section>
 
       <section className="border-y border-line bg-offwhite">
+        <div className="container py-16 md:py-24">
+          <Reveal>
+            <p className="text-[11px] font-semibold tracking-[0.18em] text-pink uppercase">
+              Partners
+            </p>
+            <h2 className="mt-3 max-w-xl text-3xl font-semibold text-navy">
+              Jose Londono and Domingo Isasi
+            </h2>
+          </Reveal>
+          <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2">
+            <Reveal>
+              <h3 className="text-xl font-semibold text-navy">Jose Londono</h3>
+              <p className="mt-1 text-[12px] tracking-wide text-ink-soft uppercase">
+                Partner · Licensed general contractor · Engineer
+              </p>
+              <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">
+                Jose is a fully licensed general contractor and an engineer with
+                decades of construction and business experience, focused on
+                quality and on adding value to the Winston-Salem community. His
+                priority is a rewarding customer experience through the entire
+                building process.
+              </p>
+            </Reveal>
+            <Reveal delay={80}>
+              <h3 className="text-xl font-semibold text-navy">Domingo Isasi</h3>
+              <p className="mt-1 text-[12px] tracking-wide text-ink-soft uppercase">
+                Partner · Wake Forest MBA
+              </p>
+              <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">
+                Domingo, a Wake Forest MBA graduate and a member of the local
+                community for over 40 years, left a corporate executive career
+                to partner with Jose. He brings operational excellence and a
+                customer-first focus to J&L Construction.
+              </p>
+            </Reveal>
+          </div>
+          <p className="mt-10 max-w-3xl text-[15px] leading-relaxed text-ink-soft">
+            Together with their team — more than 50 years of combined
+            construction experience — they have built J&L into a contractor
+            known for referrals and for making a client&apos;s vision real
+            through architects, engineers, designers, and builders.
+          </p>
+        </div>
+      </section>
+
+      <section className="bg-paper">
+        <div className="container grid grid-cols-1 gap-8 py-16 md:grid-cols-3 md:py-20">
+          {values.map((value, index) => (
+            <Reveal key={value.title} delay={index * 60}>
+              <p className="text-[12px] font-semibold tracking-[0.14em] text-pink">
+                0{index + 1}
+              </p>
+              <h2 className="mt-2 text-xl font-semibold text-navy">
+                {value.title}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+                {value.body}
+              </p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-t border-line bg-offwhite">
         <div className="container grid grid-cols-1 gap-6 py-16 md:grid-cols-3 md:py-20">
           {[
             {
-              href: "/residential/development",
-              title: "Development",
-              body: "Communities, infrastructure, and the homes that follow.",
+              href: "/residential/construction",
+              title: "Homes",
+              body: "Spec and custom single-family construction across the Triad.",
             },
             {
-              href: "/residential/construction",
-              title: "Custom homes",
-              body: "Single-family construction across the Triad.",
+              href: "/residential/development",
+              title: "Communities",
+              body: "Infrastructure, lots, and the homes that follow.",
             },
             {
               href: "/commercial",

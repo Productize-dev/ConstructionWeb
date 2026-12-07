@@ -54,9 +54,8 @@ export default function GetStartedPage() {
               A clear path before construction begins.
             </h1>
             <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-ink-soft">
-              The same sequence applies to a custom home, a residential
-              community, or a commercial build. You always know what happens
-              next.
+              The same sequence applies to a home, a community, or a commercial
+              build. You always know what happens next.
             </p>
           </Reveal>
           <Reveal delay={80} className="md:col-span-5 md:pt-10">
@@ -117,14 +116,14 @@ export default function GetStartedPage() {
             className="block border border-line bg-paper p-7 transition-colors hover:border-navy"
           >
             <p className="text-[11px] font-semibold tracking-[0.16em] text-pink uppercase">
-              Residential
+              Homes &amp; Communities
             </p>
             <h2 className="mt-3 text-2xl font-semibold text-navy">
               Building a home or a community?
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-              Custom homes, neighborhood development, and improvements to a
-              property you already own.
+              Spec and custom homes, neighborhood development, and improvements
+              to a property you already own.
             </p>
           </a>
           <a

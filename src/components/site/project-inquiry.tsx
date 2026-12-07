@@ -61,7 +61,7 @@ export function ProjectInquiry({ initialTrack = "residential" }: { initialTrack?
     ].filter((line) => line !== null);
 
     const subject = `Project inquiry — ${track === "residential" ? "Residential" : "Commercial"}`;
-    window.location.href = `mailto:info@jandlinc.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+    window.location.href = `mailto:sales@jandlnc.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
     setSent(true);
   }
 
@@ -221,7 +221,7 @@ export function ProjectInquiry({ initialTrack = "residential" }: { initialTrack?
       </div>
       {sent && (
         <p className="mt-4 text-sm text-navy">
-          If your email app did not open, write us at info@jandlinc.com or call (336) 479-1600.
+          If your email app did not open, write us at sales@jandlnc.com or call (336) 479-1600.
         </p>
       )}
     </form>

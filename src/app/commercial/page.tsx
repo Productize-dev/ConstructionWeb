@@ -127,16 +127,23 @@ export default function CommercialPage() {
                 href="/residential/construction"
                 className="font-medium text-navy hover:text-pink"
               >
-                Custom homes
+                Homes
               </Link>{" "}
               and{" "}
               <Link
                 href="/residential/development"
                 className="font-medium text-navy hover:text-pink"
               >
-                community development
+                Communities
               </Link>{" "}
-              are separate pages.
+              are separate pages. Or browse{" "}
+              <Link
+                href="/portfolio"
+                className="font-medium text-navy hover:text-pink"
+              >
+                all projects
+              </Link>
+              .
             </p>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden">

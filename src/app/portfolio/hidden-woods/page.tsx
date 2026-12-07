@@ -36,7 +36,7 @@ export default function HiddenWoodsPage() {
         <div className="container grid grid-cols-1 gap-8 py-10 lg:grid-cols-12 lg:items-end lg:py-14">
           <div className="lg:col-span-7">
             <p className="text-[11px] font-semibold tracking-[0.18em] text-pink uppercase">
-              Portfolio · Development
+              Communities · Hidden Woods Village
             </p>
             <h1 className="mt-3 text-[clamp(2.4rem,5vw,4rem)] leading-[1.05] font-semibold text-navy">
               Hidden Woods Village
