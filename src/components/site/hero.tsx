@@ -1,43 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-
-const SLIDES = [
-  {
-    src: "/images/maple/01.jpg",
-    label: "1348 Maple Chase Lane",
-    place: "Brookberry Farm",
-    href: "/portfolio/1348-maple",
-  },
-  {
-    src: "/images/hidden-woods/223/01.jpg",
-    label: "223 Timber Hill Court",
-    place: "Hidden Woods Village",
-    href: "/portfolio/hidden-woods#223",
-  },
-  {
-    src: "/images/hidden-woods/221/01.jpg",
-    label: "211 Timber Hill Court",
-    place: "Hidden Woods Village",
-    href: "/portfolio/hidden-woods#211",
-  },
-  {
-    src: "/images/hero-house.jpg",
-    label: "Custom home",
-    place: "Winston-Salem, NC",
-    href: "/residential/construction",
-  },
-  {
-    src: "/images/portfolio-2.jpg",
-    label: "4614 Postbridge Lane",
-    place: "Grandover Resort",
-    href: "/portfolio",
-  },
-] as const;
 
 const FACTS = [
   { label: "Established", value: "2014" },
@@ -47,138 +14,140 @@ const FACTS = [
 ] as const;
 
 export function Hero() {
-  const [active, setActive] = useState(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [ready, setReady] = useState(false);
-  const slide = SLIDES[active];
+  const [playing, setPlaying] = useState(true);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const enter = window.setTimeout(() => setReady(true), reduced ? 0 : 40);
-    return () => window.clearTimeout(enter);
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => {
+      const reduce = media.matches;
+      setReducedMotion(reduce);
+      const video = videoRef.current;
+      if (!video) return;
+      if (reduce) {
+        video.pause();
+        setPlaying(false);
+      } else {
+        void video
+          .play()
+          .then(() => setPlaying(true))
+          .catch(() => setPlaying(false));
+      }
+    };
+
+    apply();
+    media.addEventListener("change", apply);
+    const enter = window.setTimeout(() => setReady(true), media.matches ? 0 : 40);
+    return () => {
+      media.removeEventListener("change", apply);
+      window.clearTimeout(enter);
+    };
   }, []);
 
-  useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
-
-    const id = window.setInterval(() => {
-      setActive((index) => (index + 1) % SLIDES.length);
-    }, 6500);
-
-    return () => window.clearInterval(id);
-  }, [active]);
+  function togglePlayback() {
+    const video = videoRef.current;
+    if (!video || reducedMotion) return;
+    if (video.paused) {
+      void video
+        .play()
+        .then(() => setPlaying(true))
+        .catch(() => setPlaying(false));
+    } else {
+      video.pause();
+      setPlaying(false);
+    }
+  }
 
   return (
     <section className="border-b border-line bg-paper">
-      <div className="container grid grid-cols-1 items-end gap-10 py-12 lg:grid-cols-12 lg:gap-12 lg:py-16">
+      <div className="relative isolate aspect-[16/10] w-full overflow-hidden bg-navy-deep sm:aspect-video">
         <div
           className={cn(
-            "lg:col-span-5 lg:pb-2 transition-all duration-700 ease-out",
-            ready ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+            "absolute inset-0 origin-center transition-transform duration-[2400ms] ease-out",
+            ready && !reducedMotion ? "scale-100" : "scale-[1.035]"
           )}
         >
-          <p className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.18em] text-navy uppercase">
-            <span className="h-px w-8 bg-pink" />
-            Serving the Piedmont Triad
-          </p>
-          <h1 className="mt-5 max-w-[12ch] text-[clamp(2.7rem,4.8vw,4.35rem)] leading-[1.02] font-semibold text-navy">
-            Built right, from the ground up.
-          </h1>
-          <p className="mt-5 max-w-md text-[15px] leading-relaxed text-ink-soft">
-            Homes, communities, and commercial spaces across the Piedmont Triad
-            — delivered on time and on budget since 2014.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <video
+            ref={videoRef}
+            className="absolute inset-0 h-full w-full object-cover object-center"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="/videos/hero-poster.jpg"
+            aria-label="J&L Construction project film — custom homes across the Piedmont Triad"
+          >
+            <source src="/videos/hero.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <div
+          className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-navy-deep/70 to-transparent"
+          aria-hidden
+        />
+
+        {!reducedMotion && (
+          <button
+            type="button"
+            onClick={togglePlayback}
+            aria-label={playing ? "Pause project film" : "Play project film"}
+            className={cn(
+              "absolute right-4 bottom-4 z-10 inline-flex items-center gap-2 border border-paper/30 bg-navy-deep/55 px-3 py-2 text-[11px] font-semibold tracking-[0.14em] text-paper uppercase backdrop-blur-sm transition-all duration-500 hover:border-paper/55 hover:bg-navy-deep/75 sm:right-6 sm:bottom-6",
+              ready ? "opacity-100" : "opacity-0"
+            )}
+          >
+            {playing ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
+            {playing ? "Pause" : "Play"}
+          </button>
+        )}
+      </div>
+
+      <div className="bg-navy text-paper">
+        <div className="container grid grid-cols-1 gap-8 py-10 lg:grid-cols-12 lg:items-end lg:gap-10 lg:py-12">
+          <div
+            className={cn(
+              "lg:col-span-7 transition-all duration-700 ease-out",
+              ready ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+            )}
+          >
+            <p className="text-[11px] font-semibold tracking-[0.22em] text-paper/70 uppercase">
+              <span className="text-pink">J&amp;L Construction</span>
+              <span className="mx-3 inline-block h-px w-8 translate-y-[-3px] bg-pink align-middle" />
+              Piedmont Triad
+            </p>
+            <h1 className="mt-4 max-w-[14ch] text-[clamp(2.4rem,4.6vw,4.1rem)] leading-[1.02] font-semibold">
+              Built right, from the ground up.
+            </h1>
+            <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-paper/70">
+              Custom homes, communities, and commercial spaces — delivered on
+              time and on budget since 2014.
+            </p>
+          </div>
+
+          <div
+            className={cn(
+              "flex flex-wrap gap-3 lg:col-span-5 lg:justify-end transition-all delay-100 duration-700 ease-out",
+              ready ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+            )}
+          >
             <Button asChild variant="primary">
               <Link href="/get-started">Get started</Link>
             </Button>
-            <Button asChild variant="outline">
+            <Button
+              asChild
+              variant="outline"
+              className="!border-paper/40 !text-paper hover:!border-paper hover:!bg-paper hover:!text-navy"
+            >
               <Link href="/portfolio">View our work</Link>
             </Button>
           </div>
         </div>
-
-        <div
-          className={cn(
-            "lg:col-span-7 transition-all delay-100 duration-700 ease-out",
-            ready ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
-          )}
-        >
-          <div className="relative aspect-[4/3] overflow-hidden bg-navy-deep sm:aspect-[16/11]">
-            {SLIDES.map((item, index) => (
-              <div
-                key={item.src}
-                className={cn(
-                  "absolute inset-0 transition-opacity duration-700",
-                  index === active ? "opacity-100" : "opacity-0"
-                )}
-              >
-                <Image
-                  src={item.src}
-                  alt={`${item.label}, ${item.place}`}
-                  fill
-                  priority={index === 0}
-                  sizes="(min-width: 1024px) 58vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-            ))}
-          </div>
-          <div className="flex items-center justify-between gap-4 bg-navy px-4 py-3 text-paper sm:px-5">
-            <div className="min-w-0">
-              <p className="text-[10px] font-semibold tracking-[0.16em] text-pink uppercase">
-                {String(active + 1).padStart(2, "0")} / {String(SLIDES.length).padStart(2, "0")}
-              </p>
-              <p className="mt-0.5 truncate text-sm font-semibold" aria-live="polite">
-                {slide.label}
-              </p>
-            </div>
-            <p className="hidden text-[12px] text-paper/70 sm:block">{slide.place}</p>
-            <Link
-              href={slide.href}
-              className="shrink-0 text-[12px] font-semibold tracking-wide text-paper uppercase hover:text-pink"
-            >
-              View
-            </Link>
-          </div>
-        </div>
       </div>
 
-      <div className="container pb-8 lg:pb-10">
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-          {SLIDES.map((item, index) => {
-            const selected = index === active;
-            return (
-              <button
-                key={item.src}
-                type="button"
-                onClick={() => setActive(index)}
-                aria-pressed={selected}
-                aria-label={`Show ${item.label}, ${item.place}`}
-                className={cn(
-                  "relative aspect-[4/3] overflow-hidden bg-navy-deep text-left",
-                  selected ? "ring-2 ring-pink" : "ring-1 ring-line"
-                )}
-              >
-                <Image
-                  src={item.src}
-                  alt=""
-                  fill
-                  sizes="(min-width: 640px) 18vw, 45vw"
-                  className="object-cover"
-                />
-                <span className="absolute inset-x-0 bottom-0 bg-navy/90 px-2 py-1.5">
-                  <span className="block truncate text-[11px] font-semibold text-paper">
-                    {item.label}
-                  </span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="bg-navy">
+      <div className="border-t border-white/10 bg-navy-deep">
         <div className="container grid grid-cols-2 divide-x divide-white/10 md:grid-cols-4">
           {FACTS.map((fact) => (
             <div key={fact.label} className="px-4 py-4 md:px-6 md:py-5">
