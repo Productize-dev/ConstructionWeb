@@ -8,7 +8,7 @@ import { PageCta, PageIntro } from "@/components/site/page-intro";
 export const metadata: Metadata = {
   title: "About | J&L Construction",
   description:
-    "J&L Construction is a licensed general contractor in Winston-Salem, North Carolina, founded in 2014 by Jose Londono and Domingo Isasi.",
+    "J&L Construction is a licensed general contractor in Winston-Salem, North Carolina, building homes, communities, and commercial spaces since 2014.",
 };
 
 const facts = [
@@ -91,53 +91,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-offwhite">
-        <div className="container py-16 md:py-24">
-          <Reveal>
-            <p className="text-[11px] font-semibold tracking-[0.18em] text-pink uppercase">
-              Partners
-            </p>
-            <h2 className="mt-3 max-w-xl text-3xl font-semibold text-navy">
-              Jose Londono and Domingo Isasi
-            </h2>
-          </Reveal>
-          <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2">
-            <Reveal>
-              <h3 className="text-xl font-semibold text-navy">Jose Londono</h3>
-              <p className="mt-1 text-[12px] tracking-wide text-ink-soft uppercase">
-                Partner · Licensed general contractor · Engineer
-              </p>
-              <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">
-                Jose is a fully licensed general contractor and an engineer with
-                decades of construction and business experience, focused on
-                quality and on adding value to the Winston-Salem community. His
-                priority is a rewarding customer experience through the entire
-                building process.
-              </p>
-            </Reveal>
-            <Reveal delay={80}>
-              <h3 className="text-xl font-semibold text-navy">Domingo Isasi</h3>
-              <p className="mt-1 text-[12px] tracking-wide text-ink-soft uppercase">
-                Partner · Wake Forest MBA
-              </p>
-              <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">
-                Domingo, a Wake Forest MBA graduate and a member of the local
-                community for over 40 years, left a corporate executive career
-                to partner with Jose. He brings operational excellence and a
-                customer-first focus to J&L Construction.
-              </p>
-            </Reveal>
-          </div>
-          <p className="mt-10 max-w-3xl text-[15px] leading-relaxed text-ink-soft">
-            Together with their team — more than 50 years of combined
-            construction experience — they have built J&L into a contractor
-            known for referrals and for making a client&apos;s vision real
-            through architects, engineers, designers, and builders.
-          </p>
-        </div>
-      </section>
-
-      <section className="bg-paper">
+      <section className="border-t border-line bg-paper">
         <div className="container grid grid-cols-1 gap-8 py-16 md:grid-cols-3 md:py-20">
           {values.map((value, index) => (
             <Reveal key={value.title} delay={index * 60}>
